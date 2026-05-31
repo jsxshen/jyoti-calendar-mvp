@@ -1,0 +1,167 @@
+Title,Description,Priority,Status,Labels,Estimate,Project
+Task-001 创建 Next.js 项目,"创建 Next.js 15 + TypeScript + App Router + TailwindCSS 项目骨架。
+
+验收：
+- npm run dev 可启动
+- 首页可访问无 TS 报错
+- Tailwind 样式生效",1,Todo,"setup,frontend,sprint-0",1,印度占星个人星象日历 MVP
+Task-002 配置 Shadcn UI,"集成 Shadcn UI：Button、Card、Input、Dialog、Calendar。
+
+验收：
+- 5 个组件可正常使用
+- 移动端基础响应式正常",1,Todo,"setup,ui,sprint-0",1,印度占星个人星象日历 MVP
+Task-003 配置 Supabase,"连接 Supabase Auth + Database，配置 client/server/middleware。
+
+验收：
+- 本地可连接数据库
+- /api/health 返回 ok",1,Todo,"setup,supabase,sprint-0",2,印度占星个人星象日历 MVP
+Task-004 配置 PostHog,"接入 PostHog，自动上报 page_view。
+
+验收：
+- 后台可看到访问记录",1,Todo,"setup,analytics,sprint-0",1,印度占星个人星象日历 MVP
+Task-005 创建登录页面 /login,"邮箱 OTP 登录页。
+
+验收：
+- 成功发送验证码
+- 验证码正确可登录",1,Todo,"auth,sprint-1",2,印度占星个人星象日历 MVP
+Task-006 用户登录状态与会话,"Session 持久化 + Middleware 路由守卫。
+
+验收：
+- 刷新页面不退出
+- 受保护路由需登录",1,Todo,"auth,sprint-1",2,印度占星个人星象日历 MVP
+Task-007 用户中心 /account,"展示邮箱、注册时间、退出登录。
+
+验收：
+- 用户可查看账户信息",2,Todo,"auth,sprint-1",1,印度占星个人星象日历 MVP
+Task-008 创建 events 星象数据表,"events 表 + RLS 公开只读。
+
+验收：
+- 成功创建数据表",1,Todo,"database,sprint-2",1,印度占星个人星象日历 MVP
+Task-009 导入 2026 全年星象数据,"批量导入 365 天 Panchang（IST）。
+
+验收：
+- 数据库存在全年数据",1,Todo,"database,astrology,sprint-2",3,印度占星个人星象日历 MVP
+Task-010 MonthCalendar 月历组件,"展示日期、Nakshatra、Tithi。
+
+验收：
+- 正确显示月历",1,Todo,"frontend,calendar,sprint-2",2,印度占星个人星象日历 MVP
+Task-011 年历页面 /calendar,"年/月/日三视图 + 月份切换。
+
+验收：
+- 用户可浏览全年",1,Todo,"frontend,calendar,sprint-2",3,印度占星个人星象日历 MVP
+Task-012 首页今日星象模块,"首页展示 Nakshatra、Tithi、Yoga、Karana。
+
+验收：
+- 自动显示当天数据",1,Todo,"frontend,homepage,sprint-2",2,印度占星个人星象日历 MVP
+Task-013 PDF 模板（封面+说明）,"封面 + 年度说明 + 页眉页脚。
+
+验收：
+- 成功生成 PDF",1,Todo,"pdf,sprint-3",2,印度占星个人星象日历 MVP
+Task-014 月历 PDF（全年+逆行+食）,"12 个月 + 逆行表 + 日月食表。
+
+验收：
+- 包含 12 个月",1,Todo,"pdf,sprint-3",2,印度占星个人星象日历 MVP
+Task-015 PDF 下载 /calendar/export,"导出 2026 年历按钮 + API。
+
+验收：
+- 浏览器正常下载",1,Todo,"pdf,sprint-3",1,印度占星个人星象日历 MVP
+Task-016 PDF 下载埋点 pdf_downloaded,"下载成功触发埋点。
+
+验收：
+- PostHog 记录成功",2,Todo,"analytics,sprint-3",1,印度占星个人星象日历 MVP
+Task-017 创建 profiles 表,"出生资料表 + RLS。
+
+验收：
+- 数据库创建成功",1,Todo,"database,sprint-4",1,印度占星个人星象日历 MVP
+Task-018 出生资料页面 /profile,"表单录入与保存。
+
+验收：
+- 可保存",1,Todo,"frontend,profile,sprint-4",2,印度占星个人星象日历 MVP
+Task-019 地址搜索与坐标自动填充,"城市搜索自动填充 lat/lng/timezone。
+
+验收：
+- 自动填充",1,Todo,"frontend,geocoding,sprint-4",2,印度占星个人星象日历 MVP
+Task-020 资料完成埋点 profile_completed,"首次完整 profile 触发。
+
+验收：
+- 后台统计正常",2,Todo,"analytics,sprint-4",1,印度占星个人星象日历 MVP
+Task-021 集成 Swiss Ephemeris,"封装 Sidereal 星盘计算服务。
+
+验收：
+- 返回星体位置",1,Todo,"astrology,sprint-5",5,印度占星个人星象日历 MVP
+Task-022 创建 charts 表,"星盘存储表 + RLS。
+
+验收：
+- 保存成功",1,Todo,"database,sprint-5",1,印度占星个人星象日历 MVP
+Task-023 生成个人星盘逻辑,"计算并 upsert charts。
+
+验收：
+- 成功生成",1,Todo,"astrology,sprint-5",2,印度占星个人星象日历 MVP
+Task-024 星盘展示页面 /chart,"Lagna/Moon/Sun/Nakshatra + D1 图。
+
+验收：
+- 显示正确",1,Todo,"frontend,astrology,sprint-5",3,印度占星个人星象日历 MVP
+Task-025 星盘生成埋点 chart_generated,"首次生成触发。
+
+验收：
+- 统计成功",2,Todo,"analytics,sprint-5",1,印度占星个人星象日历 MVP
+Task-026 月亮行运计算,"计算今日/未来月亮宫位。
+
+验收：
+- 返回宫位",1,Todo,"astrology,sprint-6",3,印度占星个人星象日历 MVP
+Task-027 宫位映射规则与文案模板,"12 宫 theme/suitable/caution 模板。
+
+验收：
+- 正确输出主题",1,Todo,"astrology,content,sprint-6",2,印度占星个人星象日历 MVP
+Task-028 个人日历 /my-calendar 今日主题,"今日主题 + 宜忌。
+
+验收：
+- 正常显示",1,Todo,"frontend,calendar,sprint-6",2,印度占星个人星象日历 MVP
+Task-029 未来 7 天预览,"7 天宫位变化列表。
+
+验收：
+- 正确显示",1,Todo,"frontend,calendar,sprint-6",2,印度占星个人星象日历 MVP
+Task-030 日历打开埋点 calendar_opened,"打开 my-calendar 触发。
+
+验收：
+- 后台统计正常",2,Todo,"analytics,sprint-6",1,印度占星个人星象日历 MVP
+Task-031 注册人数统计看板,"signup unique users。
+
+验收：
+- 后台可查看",2,Todo,"analytics,dashboard,sprint-7",1,印度占星个人星象日历 MVP
+Task-032 资料填写率看板,"profile_completed ÷ signup。
+
+验收：
+- 显示百分比",2,Todo,"analytics,dashboard,sprint-7",1,印度占星个人星象日历 MVP
+Task-033 星盘生成率看板,"chart_generated ÷ signup。
+
+验收：
+- 显示百分比",2,Todo,"analytics,dashboard,sprint-7",1,印度占星个人星象日历 MVP
+Task-034 D1 留存看板,"PostHog Retention D1。
+
+验收：
+- 自动统计",2,Todo,"analytics,dashboard,sprint-7",1,印度占星个人星象日历 MVP
+Task-035 D7 留存看板,"PostHog Retention D7。
+
+验收：
+- 自动统计",2,Todo,"analytics,dashboard,sprint-7",1,印度占星个人星象日历 MVP
+Task-036 平均打开次数看板,"calendar_opened 周均值。
+
+验收：
+- 自动统计",2,Todo,"analytics,dashboard,sprint-7",1,印度占星个人星象日历 MVP
+Task-037 SEO 配置,"Title/Meta/OG + sitemap。
+
+验收：
+- SEO 正常",2,Todo,"seo,sprint-8",1,印度占星个人星象日历 MVP
+Task-038 部署 Vercel 生产环境,"生产部署 + 环境变量。
+
+验收：
+- 正式域名可访问",1,Todo,"deploy,sprint-8",2,印度占星个人星象日历 MVP
+Task-039 接入 Sentry 错误监控,"客户端+服务端异常上报。
+
+验收：
+- 错误可追踪",2,Todo,"monitoring,sprint-8",1,印度占星个人星象日历 MVP
+Task-040 MVP 验收测试,"端到端 8 项验收。
+
+验收：
+- 全部通过",1,Todo,"qa,mvp,sprint-8",2,印度占星个人星象日历 MVP
