@@ -100,12 +100,22 @@ bash docs/exports/create-github-issues.sh --repo your-org/jyoti-calendar-mvp
 
 ---
 
-## 复制到项目仓库
-
-若尚未初始化 Git 仓库，可将 exports 目录复制到你的项目：
+## 一键：登录 GitHub + 建仓库 + 创建 Issues
 
 ```powershell
-Copy-Item -Recurse C:\Users\shenj\Projects\jyoti-calendar-mvp\docs\exports C:\path\to\your\repo\docs\
+cd C:\Users\shenj\Projects\jyoti-calendar-mvp
+
+# 登录 GitHub（浏览器）后自动：建远程仓库、push、创建 40 个 Issues
+powershell -ExecutionPolicy Bypass -File docs\exports\setup-github.ps1
+
+# 私有仓库
+powershell -ExecutionPolicy Bypass -File docs\exports\setup-github.ps1 -Private
+```
+
+若已登录，仅创建 Issues：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docs\exports\create-github-issues.ps1
 ```
 
 ---
