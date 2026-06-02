@@ -19,6 +19,11 @@ function Get-RepoFlag {
     return @()
 }
 
+function Get-ApiRepoPath {
+    if ($Repo) { return "repos/$Repo" }
+    return "repos/{owner}/{repo}"
+}
+
 function Invoke-Gh {
     param([string[]]$GhArgs)
     $cmd = "gh " + ($GhArgs -join " ")
@@ -30,10 +35,21 @@ function Invoke-Gh {
     if ($LASTEXITCODE -ne 0) { throw "Command failed: $cmd" }
 }
 
+# UTF-8 for gh output with Chinese milestone titles
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 function Ensure-Label {
     param([string]$Name, [string]$Color = "0E8A16")
-    $ghArgs = @("label", "create", $Name, "--color", $Color) + (Get-RepoFlag)
-    try { Invoke-Gh -GhArgs $ghArgs } catch { }
+    if ($DryRun) {
+        Write-Host "[dry-run] gh label create $Name" -ForegroundColor Yellow
+        return
+    }
+    $repoFlag = Get-RepoFlag
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "SilentlyContinue"
+    cmd /c "gh label create `"$Name`" --color $Color $($repoFlag -join ' ') 2>nul"
+    $ErrorActionPreference = $prevEap
 }
 
 function Ensure-Milestone {
@@ -42,10 +58,26 @@ function Ensure-Milestone {
         Write-Host "[dry-run] create milestone: $Title" -ForegroundColor Yellow
         return
     }
+    $apiPath = "$(Get-ApiRepoPath)/milestones"
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "SilentlyContinue"
+    $existingTitles = @(& gh api $apiPath --jq ".[].title" 2>$null)
+    $ErrorActionPreference = $prevEap
+    if ($existingTitles -contains $Title) { return }
+    $ErrorActionPreference = "SilentlyContinue"
+    & gh api $apiPath -f "title=$Title" -f "description=$Description" 2>&1 | Out-Null
+    $ErrorActionPreference = "Stop"
+}
+
+function Test-IssueExists {
+    param([string]$Id)
     $repoFlag = Get-RepoFlag
-    $existing = & gh api "repos/{owner}/{repo}/milestones" @repoFlag 2>$null | ConvertFrom-Json
-    if ($existing | Where-Object { $_.title -eq $Title }) { return }
-    & gh api "repos/{owner}/{repo}/milestones" -f "title=$Title" -f "description=$Description" @repoFlag | Out-Null
+    if (-not $repoFlag) { return $false }
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "SilentlyContinue"
+    $count = & gh issue list @repoFlag --search "in:title `"[$Id]`"" --json number --jq "length" 2>$null
+    $ErrorActionPreference = $prevEap
+    return ([int]$count -gt 0)
 }
 
 function New-TaskIssue {
@@ -56,6 +88,10 @@ function New-TaskIssue {
         [string[]]$Labels,
         [string]$Milestone
     )
+    if (Test-IssueExists -Id $Id) {
+        Write-Host "  Skip $Id (already exists)" -ForegroundColor DarkGray
+        return $false
+    }
     $ghArgs = @(
         "issue", "create",
         "--title", "[$Id] $Title",
@@ -67,9 +103,10 @@ function New-TaskIssue {
     }
     $ghArgs += Get-RepoFlag
     Invoke-Gh -GhArgs $ghArgs
+    return $true
 }
 
-Write-Host "==> Creating labels..." -ForegroundColor Cyan
+Write-Host "==> Creating labels (skip if exists)..." -ForegroundColor Cyan
 $labels = @(
     "sprint-0","sprint-1","sprint-2","sprint-3","sprint-4","sprint-5","sprint-6","sprint-7","sprint-8",
     "setup","frontend","backend","supabase","auth","database","calendar","pdf","profile","astrology",
@@ -77,7 +114,15 @@ $labels = @(
     "epic-s0-init","epic-s1-auth","epic-s2-calendar","epic-s3-pdf","epic-s4-profile",
     "epic-s5-chart","epic-s6-my-calendar","epic-s7-analytics","epic-s8-launch"
 )
-foreach ($l in $labels) { Ensure-Label $l }
+$repoFlag = Get-RepoFlag
+$existingLabels = @()
+try {
+    $existingLabels = @(& gh label list @repoFlag --limit 200 --json name --jq ".[].name")
+} catch { }
+foreach ($l in $labels) {
+    if ($existingLabels -contains $l) { continue }
+    Ensure-Label $l
+}
 
 Write-Host "==> Creating milestones..." -ForegroundColor Cyan
 $milestones = [ordered]@{
@@ -347,8 +392,8 @@ Estimate: 2h | Depends on: Task-038
 )
 
 foreach ($task in $tasks) {
-    New-TaskIssue -Id $task.Id -Title $task.Title -Body $task.Body.Trim() -Labels $task.Labels -Milestone $task.Milestone
-    Write-Host "  Created $($task.Id)" -ForegroundColor Green
+    $created = New-TaskIssue -Id $task.Id -Title $task.Title -Body $task.Body.Trim() -Labels $task.Labels -Milestone $task.Milestone
+    if ($created) { Write-Host "  Created $($task.Id)" -ForegroundColor Green }
 }
 
 Write-Host ""

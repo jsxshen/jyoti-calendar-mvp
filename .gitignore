@@ -28,12 +28,16 @@ yarn-error.log*
 .turbo
 *.tsbuildinfo
 next-env.d.ts
+build.log
+test-export.pdf
 
 # IDE
 .idea/
 .vscode/*
 !.vscode/extensions.json
 
-# supabase
+# fonts (download via npm run setup:fonts)
+assets/fonts/*.otf
+assets/fonts/*.ttf
 .branches
 .temp
